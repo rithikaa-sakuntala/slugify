@@ -73,6 +73,16 @@ const buildPatternSlug = options => {
 	return new RegExp(`(?:[^${negationSetPattern}]${combiningMarksPattern})+`, 'gu');
 };
 
+const truncate = (string, maxLength, separator) => {
+	maxLength = Math.max(0, maxLength);
+	const truncated = [...string].slice(0, maxLength).join('');
+	const separatorIndex = separator ? string.lastIndexOf(separator, truncated.length - 1) : -1;
+	const endIndex = separatorIndex >= 0 && separatorIndex + separator.length > truncated.length ? separatorIndex : truncated.length;
+	string = string.slice(0, endIndex);
+
+	return separator && string.endsWith(separator) ? string.slice(0, -separator.length) : string;
+};
+
 export default function slugify(string, options) {
 	if (typeof string !== 'string') {
 		throw new TypeError(`Expected a string, got \`${typeof string}\``);
@@ -80,6 +90,7 @@ export default function slugify(string, options) {
 
 	options = {
 		separator: '-',
+		maxLength: Infinity,
 		lowercase: true,
 		decamelize: true,
 		customReplacements: [],
@@ -153,6 +164,10 @@ export default function slugify(string, options) {
 
 	if (shouldAppendDash && !string.endsWith('-')) {
 		string += '-';
+	}
+
+	if (string.length > options.maxLength) {
+		string = truncate(string, options.maxLength, options.separator);
 	}
 
 	return string;

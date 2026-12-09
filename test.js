@@ -126,9 +126,21 @@ test('custom separator', () => {
 	assert.equal(slugify(String.raw`foo\bar`), 'foo-bar');
 });
 
+test('maxLength truncates without leaving a trailing separator', () => {
+	assert.equal(slugify('foo bar baz', {maxLength: 8}), 'foo-bar');
+	assert.equal(slugify('foo bar baz', {maxLength: 6}), 'foo-ba');
+	assert.equal(slugify('foo bar baz', {maxLength: 4}), 'foo');
+	assert.equal(slugify('foo bar baz', {separator: '__', maxLength: 4}), 'foo');
+	assert.equal(slugify('foo bar baz', {separator: '', maxLength: 3}), 'foo');
+	assert.equal(slugify('foo bar baz', {maxLength: 0}), '');
+	assert.equal(slugify('😀x', {transliterate: false, preserveCharacters: ['😀'], maxLength: 1}), '😀');
+	assert.equal(slugify('foo bar baz'), 'foo-bar-baz');
+});
+
 test('options set to `undefined` use the defaults', () => {
 	assert.equal(slugify('Déjà Vu fooBar', {
 		separator: undefined,
+		maxLength: undefined,
 		lowercase: undefined,
 		decamelize: undefined,
 		customReplacements: undefined,
