@@ -19,6 +19,21 @@ export type Options = {
 	readonly separator?: string;
 
 	/**
+	The maximum length of the slug. A trailing separator is removed when the slug is truncated.
+
+	@default Infinity
+
+	@example
+	```
+	import slugify from '@sindresorhus/slugify';
+
+	slugify('foo bar baz', {maxLength: 8});
+	//=> 'foo-bar'
+	```
+	*/
+	readonly maxLength?: number;
+
+	/**
 	Make the slug lowercase.
 
 	@default true

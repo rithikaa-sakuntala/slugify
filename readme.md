@@ -65,6 +65,20 @@ slugify('BAR and baz', {separator: ''});
 //=> 'barandbaz'
 ```
 
+##### maxLength
+
+Type: `number`\
+Default: `Infinity`
+
+The maximum length of the slug. A trailing separator is removed when the slug is truncated.
+
+```js
+import slugify from '@sindresorhus/slugify';
+
+slugify('foo bar baz', {maxLength: 8});
+//=> 'foo-bar'
+```
+
 ##### lowercase
 
 Type: `boolean`\
