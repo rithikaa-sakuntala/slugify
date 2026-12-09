@@ -323,6 +323,16 @@ slugify('foo bar');
 //=> 'foo-bar'
 ```
 
+## Deploying as a service
+
+The package can also run as a small HTTP service:
+
+```sh
+npm start
+```
+
+It listens on `0.0.0.0` using `PORT` (default `3000`). `GET /health` returns a health status, and `GET /slugify?text=...&separator=-` returns the input and its slug. Text is limited to 500 characters.
+
 ## Related
 
 - [slugify-cli](https://github.com/sindresorhus/slugify-cli) - CLI for this module
